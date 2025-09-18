@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical 1</title>
+    <style>
+        body {
+            background: #f4f4f4;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 60px auto;
+            background: #f4f4f4;
+            text-align: center;
+            padding: 60px 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 32px;
+            font-weight: bold;
+        }
+        .buttons {
+            margin-bottom: 32px;
+        }
+        button {
+            margin: 0 12px;
+            padding: 10px 32px;
+            font-size: 1rem;
+            border: 1px solid #888;
+            border-radius: 4px;
+            background: #fff;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #e0e0e0;
+        }
+        .results {
+            margin-top: 24px;
+            font-size: 1.1rem;
+        }
+        .results div {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Vote for Your Favorite Language</h1>
+        <div class="buttons">
+            <button onclick="vote('JavaScript')">JavaScript</button>
+            <button onclick="vote('Python')">Python</button>
+            <button onclick="vote('Java')">Java</button>
+        </div>
+        <div class="results">
+            <div>JavaScript: <span id="js-votes">0</span></div>
+            <div>Python: <span id="py-votes">0</span></div>
+            <div>Java: <span id="java-votes">0</span></div>
+        </div>
+    </div>
+    <script>
+        const votes = {
+            JavaScript: 34,
+            Python: 35,
+            Java: 40
+        };
+
+        function updateVotes() {
+            document.getElementById('js-votes').textContent = votes.JavaScript;
+            document.getElementById('py-votes').textContent = votes.Python;
+            document.getElementById('java-votes').textContent = votes.Java;
+        }
+
+        function vote(language) {
+            votes[language]++;
+            updateVotes();
+        }
+
+        setInterval(() => {
+            const langs = ['JavaScript', 'Python', 'Java'];
+            const randomLang = langs[Math.floor(Math.random() * langs.length)];
+            votes[randomLang]++;
+            updateVotes();
+        }, 2000);
+
+        updateVotes();
+    </script>
+</body>
+</html>
